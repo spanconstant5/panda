@@ -168,14 +168,14 @@ SECTIONS
     _sdata = .;        /* create a global symbol at data start */
 
     /* safety state, one MPU region, see board/stm32h7/llmpu.h */
-    . = ALIGN(2048);
+    . = ALIGN(4096);
     safety_start = .;
     *(.data.safety_a .bss.safety_a)
     *(.data.safety_b .bss.safety_b)
     *(.data.current_copy .bss.current_copy)
     *(.data.safety_redundancy_fault .bss.safety_redundancy_fault)
-    ASSERT((. - safety_start) <= 2048, "safety state doesn't fit its MPU region");
-    . = ALIGN(2048);
+    ASSERT((. - safety_start) <= 4096, "safety state doesn't fit its MPU region");
+    . = ALIGN(4096);
 
     *(.data)           /* .data sections */
     *(.data*)          /* .data* sections */
@@ -216,10 +216,10 @@ SECTIONS
     . = ALIGN(8);
   } >DTCMRAM
 
-  ASSERT(DEFINED(safety_a) ? (safety_a >= safety_start && safety_a < (safety_start + 2048)) : !DEFINED(safety_tx_hook), "safety_a not in the MPU region")
-  ASSERT(DEFINED(safety_b) ? (safety_b >= safety_start && safety_b < (safety_start + 2048)) : !DEFINED(safety_tx_hook), "safety_b not in the MPU region")
-  ASSERT(DEFINED(current_copy) ? (current_copy >= safety_start && current_copy < (safety_start + 2048)) : !DEFINED(safety_tx_hook), "current_copy not in the MPU region")
-  ASSERT(DEFINED(safety_redundancy_fault) ? (safety_redundancy_fault >= safety_start && safety_redundancy_fault < (safety_start + 2048)) : !DEFINED(safety_tx_hook), "safety_redundancy_fault not in the MPU region")
+  ASSERT(DEFINED(safety_a) ? (safety_a >= safety_start && safety_a < (safety_start + 4096)) : !DEFINED(safety_tx_hook), "safety_a not in the MPU region")
+  ASSERT(DEFINED(safety_b) ? (safety_b >= safety_start && safety_b < (safety_start + 4096)) : !DEFINED(safety_tx_hook), "safety_b not in the MPU region")
+  ASSERT(DEFINED(current_copy) ? (current_copy >= safety_start && current_copy < (safety_start + 4096)) : !DEFINED(safety_tx_hook), "current_copy not in the MPU region")
+  ASSERT(DEFINED(safety_redundancy_fault) ? (safety_redundancy_fault >= safety_start && safety_redundancy_fault < (safety_start + 4096)) : !DEFINED(safety_tx_hook), "safety_redundancy_fault not in the MPU region")
 
   .itcmram (NOLOAD) :
   {
